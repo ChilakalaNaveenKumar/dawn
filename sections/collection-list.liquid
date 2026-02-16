@@ -22,6 +22,7 @@
   if section.settings.swipe_on_mobile and section.blocks.size > columns_mobile_int
     assign show_mobile_slider = true
   endif
+  assign enable_grid_layout = section.settings.enable_grid_layout | default: false
 -%}
 
 <div class="color-{{ section.settings.color_scheme }} gradient">
