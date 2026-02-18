@@ -270,6 +270,10 @@
         {%- endcase -%}
       {%- endfor -%}
 
+      {%- if settings.enable_quick_view -%}
+        {% render 'recently-viewed' %}
+      {%- endif -%}
+
       <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
           {% if cart == empty %}
             <span class="svg-wrapper">{{'icon-cart-empty.svg' | inline_asset_content }}</span>

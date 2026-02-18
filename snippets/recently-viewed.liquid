@@ -1,0 +1,46 @@
+{% comment %}
+  Renders recently viewed products in the header area.
+  Products are tracked via localStorage in quick-view.js and rendered client-side.
+
+  Usage:
+  {% render 'recently-viewed' %}
+{% endcomment %}
+
+{%- if settings.enable_quick_view -%}
+  <recently-viewed-products class="recently-viewed-indicator header__icon link focus-inset">
+    <span class="svg-wrapper">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polyline points="12 6 12 12 16 14"></polyline>
+      </svg>
+    </span>
+    <span class="visually-hidden">Recently viewed products</span>
+    <span class="recently-viewed-indicator__count" id="recently-viewed-count" hidden>0</span>
+  </recently-viewed-products>
+
+  <script>
+    (function() {
+      const stored = JSON.parse(localStorage.getItem('recently-viewed') || '[]');
+      const countEl = document.getElementById('recently-viewed-count');
+      if (stored.length > 0 && countEl) {
+        countEl.textContent = stored.length;
+        countEl.hidden = false;
+      }
+
+      if (typeof subscribe !== 'undefined') {
+        subscribe(PUB_SUB_EVENTS.recentlyViewedUpdate, (data) => {
+          const products = data.products || [];
+          if (countEl) {
+            countEl.textContent = products.length;
+            countEl.hidden = products.length === 0;
+          }
+
+          products.forEach(product => {
+            const previewUrl = product.featured_media.preview_image.src;
+            console.log('Recently viewed product image:', previewUrl);
+          });
+        });
+      }
+    })();
+  </script>
+{%- endif -%}
