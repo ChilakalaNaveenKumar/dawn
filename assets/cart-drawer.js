@@ -116,6 +116,17 @@ class CartDrawer extends HTMLElement {
 
 customElements.define('cart-drawer', CartDrawer);
 
+if (typeof subscribe !== 'undefined') {
+  subscribe('quickview-open', (data) => {
+    if (data.source === 'quick-view' && data.cart) {
+      const cartDrawer = document.querySelector('cart-drawer');
+      if (cartDrawer) {
+        cartDrawer.renderContents(data.cart);
+      }
+    }
+  });
+}
+
 class CartDrawerItems extends CartItems {
   getSectionsToRender() {
     return [

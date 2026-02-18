@@ -1,0 +1,25 @@
+{% comment %}
+  Renders the quick view modal shell.
+  The product content is dynamically injected via quick-view.js
+
+  Usage:
+  {% render 'quick-view-modal' %}
+{% endcomment %}
+
+{%- if settings.enable_quick_view -%}
+  {{ 'component-quick-view.css' | asset_url | stylesheet_tag }}
+
+  <quick-view-modal>
+    <div class="quick-view-modal__overlay" role="dialog" aria-modal="true" aria-label="Quick view">
+      <div class="quick-view-modal__container">
+        <button class="quick-view-modal__close" type="button" aria-label="{{ 'accessibility.close' | t }}">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <div class="quick-view-modal__product"></div>
+      </div>
+    </div>
+  </quick-view-modal>
+{%- endif -%}
